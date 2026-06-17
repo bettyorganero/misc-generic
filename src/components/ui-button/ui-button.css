@@ -2,7 +2,7 @@
 @reference "tailwindcss";
 
 :host {
-  @apply block w-full;
+  @apply block;
 }
 
 .btn{
@@ -17,10 +17,6 @@
   @apply rounded-full bg-white font-medium px-4 py-3 flex items-center justify-center;  
 }
 
-.w-full{
-  @apply w-full;
-}
-
 /*
 ----------------------------------------------
 Varients
@@ -32,7 +28,7 @@ Varients
 }
 
 .btn--secondary{
-  @apply text-gray-500 border-[0] bg-sunset bg-[length:_250%_200%] p-1 [animation-duration:_3s];
+  @apply text-secondary-400 border-[0] bg-secondary-300 bg-[length:_250%_200%] p-1 [animation-duration:_3s];
 }
 
 .btn--ghost{

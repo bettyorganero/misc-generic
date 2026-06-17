@@ -1,0 +1,35 @@
+@config "../../../tailwind.config";
+@reference "tailwindcss";
+@import "../../global/field.css";
+
+
+.field__content {
+    @apply w-fit;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+    background-color: red;
+    padding: 5px;
+    color: white;
+   }
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+    background-color: blue;
+    padding: 0 20px 0 4px;
+   }
+input[type="date"]::-webkit-datetime-edit-text {
+    background-color: yellow;
+    padding: 0 6px;
+   }
+input[type="date"]::-webkit-calendar-picker-indicator {
+    background-color: aqua;
+    padding-right: 10px;
+   }
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    background-color: orange;
+    padding-right: 10px;
+   }
+   //If you need to adjust other year, month, day, hour, minute, or second settings, replace 'day' with 'hour,' 'millisecond,' etc.
+input[type="date"]::-webkit-datetime-edit-day-field {
+    color: blueviolet;
+    background-color: yellowgreen;
+   }

@@ -42,8 +42,7 @@
     "test:watch": "stencil-test --watch",
     "generate": "stencil generate",
     "storybook": "storybook dev -p 6006",
-    "storybook:watch": "nodemon --watch dist/loader --watch dist/components --ext js,jsx,ts,tsx,css,scss --exec \"storybook dev -p 6006 --no-open\"",
-    "dev": "concurrently -k -n TAILWIND,STENCIL,STORYBOOK -c green,blue,magenta \"npm run tailwind:watch\" \"npm run build:watch\" \"wait-on dist/loader/index.js src/global/tailwind.generated.css && npm run storybook:watch\"",
+    "dev": "concurrently -k -n TAILWIND,STENCIL,STORYBOOK -c green,blue,magenta \"npm run tailwind:watch\" \"npm run build:watch\" \"wait-on dist/loader/index.js src/global/tailwind.generated.css && npm run storybook\"",
     "dev:clean": "npm run kill:6006 && npm run dev",
     "build-storybook": "storybook build"
   },

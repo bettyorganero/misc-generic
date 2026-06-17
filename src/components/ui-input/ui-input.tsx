@@ -8,8 +8,24 @@ import { Component, Event, EventEmitter, Prop, h } from '@stencil/core';
 export class UiInput {
   @Prop() inputId: string = '';
   @Prop() name: string = '';
-  @Prop() type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search' = 'text';
+  @Prop() type:
+    | 'text'
+    | 'email'
+    | 'password'
+    | 'number'
+    | 'tel'
+    | 'url'
+    | 'search'
+    | 'date'
+    | 'datetime-local'
+    | 'time' = 'text';
   @Prop() placeholder: string = '';
+  /** HTML `min` (e.g. date / time constraints). */
+  @Prop() min: string = '';
+  /** HTML `max` (e.g. date / time constraints). */
+  @Prop() max: string = '';
+  /** HTML `step` (e.g. time intervals). */
+  @Prop() step: string = '';
   @Prop({ mutable: true }) value: string = '';
   @Prop() disabled: boolean = false;
   @Prop() required: boolean = false;
@@ -50,6 +66,9 @@ export class UiInput {
         type={this.type}
         placeholder={this.placeholder || undefined}
         value={this.value}
+        min={this.min || undefined}
+        max={this.max || undefined}
+        step={this.step || undefined}
         disabled={this.disabled}
         required={this.required}
         readOnly={this.readonly}

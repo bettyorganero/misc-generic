@@ -5,7 +5,9 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { DatetimeFieldInputType } from "./components/datetime-field/datetime-field";
 import { DropdownOption } from "./components/ui-dropdown/ui-dropdown";
+export { DatetimeFieldInputType } from "./components/datetime-field/datetime-field";
 export { DropdownOption } from "./components/ui-dropdown/ui-dropdown";
 export namespace Components {
     interface CheckboxField {
@@ -41,6 +43,73 @@ export namespace Components {
           * @default false
          */
         "required": boolean;
+    }
+    interface DatetimeField {
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default ''
+         */
+        "errorMessage": string;
+        /**
+          * @default false
+         */
+        "hasPrefix": boolean;
+        /**
+          * @default true
+         */
+        "hasSuffix": boolean;
+        /**
+          * @default ''
+         */
+        "helpText": string;
+        /**
+          * @default ''
+         */
+        "inputId": string;
+        /**
+          * Maps to native `<input type="…">` for date/time picking.
+          * @default 'datetime-local'
+         */
+        "inputType": DatetimeFieldInputType;
+        /**
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * @default ''
+         */
+        "label": string;
+        /**
+          * @default ''
+         */
+        "max": string;
+        /**
+          * @default ''
+         */
+        "min": string;
+        /**
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * @default ''
+         */
+        "step": string;
+        /**
+          * @default false
+         */
+        "valid": boolean;
+        /**
+          * @default ''
+         */
+        "value": string;
     }
     interface InputField {
         /**
@@ -406,6 +475,28 @@ export namespace Components {
          */
         "variant": 'primary' | 'secondary' | 'ghost' | 'only-icon';
     }
+    interface UiCard {
+        /**
+          * Optional heading shown above the body.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * Accessible alt text for the image (required when `imageSrc` is set).
+          * @default ''
+         */
+        "imageAlt": string;
+        /**
+          * Optional image URL. When provided, the image is rendered on top.
+          * @default ''
+         */
+        "imageSrc": string;
+        /**
+          * Primary body text (used when no default slot content is provided).
+          * @default ''
+         */
+        "text": string;
+    }
     interface UiDropdown {
         /**
           * @default false
@@ -466,6 +557,16 @@ export namespace Components {
          */
         "invalid": boolean;
         /**
+          * HTML `max` (e.g. date / time constraints).
+          * @default ''
+         */
+        "max": string;
+        /**
+          * HTML `min` (e.g. date / time constraints).
+          * @default ''
+         */
+        "min": string;
+        /**
           * @default ''
          */
         "name": string;
@@ -482,9 +583,23 @@ export namespace Components {
          */
         "required": boolean;
         /**
+          * HTML `step` (e.g. time intervals).
+          * @default ''
+         */
+        "step": string;
+        /**
           * @default 'text'
          */
-        "type": 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search';
+        "type": | 'text'
+    | 'email'
+    | 'password'
+    | 'number'
+    | 'tel'
+    | 'url'
+    | 'search'
+    | 'date'
+    | 'datetime-local'
+    | 'time';
         /**
           * @default false
          */
@@ -549,6 +664,10 @@ export interface CheckboxFieldCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCheckboxFieldElement;
 }
+export interface DatetimeFieldCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLDatetimeFieldElement;
+}
 export interface MultiselectFieldCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLMultiselectFieldElement;
@@ -598,6 +717,23 @@ declare global {
     var HTMLCheckboxFieldElement: {
         prototype: HTMLCheckboxFieldElement;
         new (): HTMLCheckboxFieldElement;
+    };
+    interface HTMLDatetimeFieldElementEventMap {
+        "valueChange": string;
+    }
+    interface HTMLDatetimeFieldElement extends Components.DatetimeField, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLDatetimeFieldElementEventMap>(type: K, listener: (this: HTMLDatetimeFieldElement, ev: DatetimeFieldCustomEvent<HTMLDatetimeFieldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLDatetimeFieldElementEventMap>(type: K, listener: (this: HTMLDatetimeFieldElement, ev: DatetimeFieldCustomEvent<HTMLDatetimeFieldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLDatetimeFieldElement: {
+        prototype: HTMLDatetimeFieldElement;
+        new (): HTMLDatetimeFieldElement;
     };
     interface HTMLInputFieldElement extends Components.InputField, HTMLStencilElement {
     }
@@ -703,6 +839,12 @@ declare global {
         prototype: HTMLUiButtonElement;
         new (): HTMLUiButtonElement;
     };
+    interface HTMLUiCardElement extends Components.UiCard, HTMLStencilElement {
+    }
+    var HTMLUiCardElement: {
+        prototype: HTMLUiCardElement;
+        new (): HTMLUiCardElement;
+    };
     interface HTMLUiDropdownElementEventMap {
         "valueChange": string;
         "valuesChange": string[];
@@ -761,6 +903,7 @@ declare global {
     };
     interface HTMLElementTagNameMap {
         "checkbox-field": HTMLCheckboxFieldElement;
+        "datetime-field": HTMLDatetimeFieldElement;
         "input-field": HTMLInputFieldElement;
         "multiselect-field": HTMLMultiselectFieldElement;
         "radio-field": HTMLRadioFieldElement;
@@ -769,6 +912,7 @@ declare global {
         "textarea-field": HTMLTextareaFieldElement;
         "toggle-button": HTMLToggleButtonElement;
         "ui-button": HTMLUiButtonElement;
+        "ui-card": HTMLUiCardElement;
         "ui-dropdown": HTMLUiDropdownElement;
         "ui-input": HTMLUiInputElement;
         "ui-textarea": HTMLUiTextareaElement;
@@ -809,6 +953,74 @@ declare namespace LocalJSX {
           * @default false
          */
         "required"?: boolean;
+    }
+    interface DatetimeField {
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * @default ''
+         */
+        "errorMessage"?: string;
+        /**
+          * @default false
+         */
+        "hasPrefix"?: boolean;
+        /**
+          * @default true
+         */
+        "hasSuffix"?: boolean;
+        /**
+          * @default ''
+         */
+        "helpText"?: string;
+        /**
+          * @default ''
+         */
+        "inputId"?: string;
+        /**
+          * Maps to native `<input type="…">` for date/time picking.
+          * @default 'datetime-local'
+         */
+        "inputType"?: DatetimeFieldInputType;
+        /**
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * @default ''
+         */
+        "max"?: string;
+        /**
+          * @default ''
+         */
+        "min"?: string;
+        "onValueChange"?: (event: DatetimeFieldCustomEvent<string>) => void;
+        /**
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * @default ''
+         */
+        "step"?: string;
+        /**
+          * @default false
+         */
+        "valid"?: boolean;
+        /**
+          * @default ''
+         */
+        "value"?: string;
     }
     interface InputField {
         /**
@@ -1180,6 +1392,28 @@ declare namespace LocalJSX {
          */
         "variant"?: 'primary' | 'secondary' | 'ghost' | 'only-icon';
     }
+    interface UiCard {
+        /**
+          * Optional heading shown above the body.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * Accessible alt text for the image (required when `imageSrc` is set).
+          * @default ''
+         */
+        "imageAlt"?: string;
+        /**
+          * Optional image URL. When provided, the image is rendered on top.
+          * @default ''
+         */
+        "imageSrc"?: string;
+        /**
+          * Primary body text (used when no default slot content is provided).
+          * @default ''
+         */
+        "text"?: string;
+    }
     interface UiDropdown {
         /**
           * @default false
@@ -1242,6 +1476,16 @@ declare namespace LocalJSX {
          */
         "invalid"?: boolean;
         /**
+          * HTML `max` (e.g. date / time constraints).
+          * @default ''
+         */
+        "max"?: string;
+        /**
+          * HTML `min` (e.g. date / time constraints).
+          * @default ''
+         */
+        "min"?: string;
+        /**
           * @default ''
          */
         "name"?: string;
@@ -1261,9 +1505,23 @@ declare namespace LocalJSX {
          */
         "required"?: boolean;
         /**
+          * HTML `step` (e.g. time intervals).
+          * @default ''
+         */
+        "step"?: string;
+        /**
           * @default 'text'
          */
-        "type"?: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search';
+        "type"?: | 'text'
+    | 'email'
+    | 'password'
+    | 'number'
+    | 'tel'
+    | 'url'
+    | 'search'
+    | 'date'
+    | 'datetime-local'
+    | 'time';
         /**
           * @default false
          */
@@ -1336,6 +1594,24 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "required": boolean;
         "invalid": boolean;
+    }
+    interface DatetimeFieldAttributes {
+        "inputId": string;
+        "label": string;
+        "helpText": string;
+        "errorMessage": string;
+        "disabled": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "valid": boolean;
+        "hasPrefix": boolean;
+        "hasSuffix": boolean;
+        "inputType": DatetimeFieldInputType;
+        "value": string;
+        "placeholder": string;
+        "min": string;
+        "max": string;
+        "step": string;
     }
     interface InputFieldAttributes {
         "inputId": string;
@@ -1439,6 +1715,12 @@ declare namespace LocalJSX {
         "iconPosition": 'left' | 'right';
         "fullWidth": boolean;
     }
+    interface UiCardAttributes {
+        "heading": string;
+        "text": string;
+        "imageSrc": string;
+        "imageAlt": string;
+    }
     interface UiDropdownAttributes {
         "placeholder": string;
         "disabled": boolean;
@@ -1450,8 +1732,20 @@ declare namespace LocalJSX {
     interface UiInputAttributes {
         "inputId": string;
         "name": string;
-        "type": 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search';
+        "type": | 'text'
+    | 'email'
+    | 'password'
+    | 'number'
+    | 'tel'
+    | 'url'
+    | 'search'
+    | 'date'
+    | 'datetime-local'
+    | 'time';
         "placeholder": string;
+        "min": string;
+        "max": string;
+        "step": string;
         "value": string;
         "disabled": boolean;
         "required": boolean;
@@ -1479,6 +1773,7 @@ declare namespace LocalJSX {
 
     interface IntrinsicElements {
         "checkbox-field": Omit<CheckboxField, keyof CheckboxFieldAttributes> & { [K in keyof CheckboxField & keyof CheckboxFieldAttributes]?: CheckboxField[K] } & { [K in keyof CheckboxField & keyof CheckboxFieldAttributes as `attr:${K}`]?: CheckboxFieldAttributes[K] } & { [K in keyof CheckboxField & keyof CheckboxFieldAttributes as `prop:${K}`]?: CheckboxField[K] };
+        "datetime-field": Omit<DatetimeField, keyof DatetimeFieldAttributes> & { [K in keyof DatetimeField & keyof DatetimeFieldAttributes]?: DatetimeField[K] } & { [K in keyof DatetimeField & keyof DatetimeFieldAttributes as `attr:${K}`]?: DatetimeFieldAttributes[K] } & { [K in keyof DatetimeField & keyof DatetimeFieldAttributes as `prop:${K}`]?: DatetimeField[K] };
         "input-field": Omit<InputField, keyof InputFieldAttributes> & { [K in keyof InputField & keyof InputFieldAttributes]?: InputField[K] } & { [K in keyof InputField & keyof InputFieldAttributes as `attr:${K}`]?: InputFieldAttributes[K] } & { [K in keyof InputField & keyof InputFieldAttributes as `prop:${K}`]?: InputField[K] };
         "multiselect-field": Omit<MultiselectField, keyof MultiselectFieldAttributes> & { [K in keyof MultiselectField & keyof MultiselectFieldAttributes]?: MultiselectField[K] } & { [K in keyof MultiselectField & keyof MultiselectFieldAttributes as `attr:${K}`]?: MultiselectFieldAttributes[K] } & { [K in keyof MultiselectField & keyof MultiselectFieldAttributes as `prop:${K}`]?: MultiselectField[K] };
         "radio-field": Omit<RadioField, keyof RadioFieldAttributes> & { [K in keyof RadioField & keyof RadioFieldAttributes]?: RadioField[K] } & { [K in keyof RadioField & keyof RadioFieldAttributes as `attr:${K}`]?: RadioFieldAttributes[K] } & { [K in keyof RadioField & keyof RadioFieldAttributes as `prop:${K}`]?: RadioField[K] };
@@ -1487,6 +1782,7 @@ declare namespace LocalJSX {
         "textarea-field": Omit<TextareaField, keyof TextareaFieldAttributes> & { [K in keyof TextareaField & keyof TextareaFieldAttributes]?: TextareaField[K] } & { [K in keyof TextareaField & keyof TextareaFieldAttributes as `attr:${K}`]?: TextareaFieldAttributes[K] } & { [K in keyof TextareaField & keyof TextareaFieldAttributes as `prop:${K}`]?: TextareaField[K] };
         "toggle-button": Omit<ToggleButton, keyof ToggleButtonAttributes> & { [K in keyof ToggleButton & keyof ToggleButtonAttributes]?: ToggleButton[K] } & { [K in keyof ToggleButton & keyof ToggleButtonAttributes as `attr:${K}`]?: ToggleButtonAttributes[K] } & { [K in keyof ToggleButton & keyof ToggleButtonAttributes as `prop:${K}`]?: ToggleButton[K] };
         "ui-button": Omit<UiButton, keyof UiButtonAttributes> & { [K in keyof UiButton & keyof UiButtonAttributes]?: UiButton[K] } & { [K in keyof UiButton & keyof UiButtonAttributes as `attr:${K}`]?: UiButtonAttributes[K] } & { [K in keyof UiButton & keyof UiButtonAttributes as `prop:${K}`]?: UiButton[K] };
+        "ui-card": Omit<UiCard, keyof UiCardAttributes> & { [K in keyof UiCard & keyof UiCardAttributes]?: UiCard[K] } & { [K in keyof UiCard & keyof UiCardAttributes as `attr:${K}`]?: UiCardAttributes[K] } & { [K in keyof UiCard & keyof UiCardAttributes as `prop:${K}`]?: UiCard[K] };
         "ui-dropdown": Omit<UiDropdown, keyof UiDropdownAttributes> & { [K in keyof UiDropdown & keyof UiDropdownAttributes]?: UiDropdown[K] } & { [K in keyof UiDropdown & keyof UiDropdownAttributes as `attr:${K}`]?: UiDropdownAttributes[K] } & { [K in keyof UiDropdown & keyof UiDropdownAttributes as `prop:${K}`]?: UiDropdown[K] };
         "ui-input": Omit<UiInput, keyof UiInputAttributes> & { [K in keyof UiInput & keyof UiInputAttributes]?: UiInput[K] } & { [K in keyof UiInput & keyof UiInputAttributes as `attr:${K}`]?: UiInputAttributes[K] } & { [K in keyof UiInput & keyof UiInputAttributes as `prop:${K}`]?: UiInput[K] };
         "ui-textarea": Omit<UiTextarea, keyof UiTextareaAttributes> & { [K in keyof UiTextarea & keyof UiTextareaAttributes]?: UiTextarea[K] } & { [K in keyof UiTextarea & keyof UiTextareaAttributes as `attr:${K}`]?: UiTextareaAttributes[K] } & { [K in keyof UiTextarea & keyof UiTextareaAttributes as `prop:${K}`]?: UiTextarea[K] };
@@ -1497,6 +1793,7 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             "checkbox-field": LocalJSX.IntrinsicElements["checkbox-field"] & JSXBase.HTMLAttributes<HTMLCheckboxFieldElement>;
+            "datetime-field": LocalJSX.IntrinsicElements["datetime-field"] & JSXBase.HTMLAttributes<HTMLDatetimeFieldElement>;
             "input-field": LocalJSX.IntrinsicElements["input-field"] & JSXBase.HTMLAttributes<HTMLInputFieldElement>;
             "multiselect-field": LocalJSX.IntrinsicElements["multiselect-field"] & JSXBase.HTMLAttributes<HTMLMultiselectFieldElement>;
             "radio-field": LocalJSX.IntrinsicElements["radio-field"] & JSXBase.HTMLAttributes<HTMLRadioFieldElement>;
@@ -1505,6 +1802,7 @@ declare module "@stencil/core" {
             "textarea-field": LocalJSX.IntrinsicElements["textarea-field"] & JSXBase.HTMLAttributes<HTMLTextareaFieldElement>;
             "toggle-button": LocalJSX.IntrinsicElements["toggle-button"] & JSXBase.HTMLAttributes<HTMLToggleButtonElement>;
             "ui-button": LocalJSX.IntrinsicElements["ui-button"] & JSXBase.HTMLAttributes<HTMLUiButtonElement>;
+            "ui-card": LocalJSX.IntrinsicElements["ui-card"] & JSXBase.HTMLAttributes<HTMLUiCardElement>;
             "ui-dropdown": LocalJSX.IntrinsicElements["ui-dropdown"] & JSXBase.HTMLAttributes<HTMLUiDropdownElement>;
             "ui-input": LocalJSX.IntrinsicElements["ui-input"] & JSXBase.HTMLAttributes<HTMLUiInputElement>;
             "ui-textarea": LocalJSX.IntrinsicElements["ui-textarea"] & JSXBase.HTMLAttributes<HTMLUiTextareaElement>;

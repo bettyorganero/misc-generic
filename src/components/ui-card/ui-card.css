@@ -1,0 +1,65 @@
+@config "../../../tailwind.config";
+@reference "tailwindcss";
+
+:host {
+  @apply block;
+}
+
+.ui-card {
+  @apply relative rounded-xl p-px;
+  @apply rounded-2xl bg-primary;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+  transform: translateZ(0);
+}
+
+.ui-card__surface {
+  @apply relative rounded-2xl bg-white overflow-hidden;
+  @apply mb-2;
+}
+
+
+.ui-card__image {
+  @apply w-full block object-cover;
+  max-height: 220px;
+}
+
+.ui-card__content {
+  @apply p-7;
+}
+
+.ui-card__heading {
+  @apply text-3xl font-black;
+}
+
+.ui-card__body {
+  @apply mt-2;
+}
+
+.ui-card__text {
+  @apply text-base leading-relaxed;
+}
+
+.ui-card__actions {
+  @apply hidden mt-12 mb-3 items-center justify-end gap-4;
+}
+
+.ui-card__actions--visible {
+  @apply flex;
+}
+
+.ui-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 10px rgba(17, 24, 39, 0.17);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-card {
+    transition: none;
+  }
+  .ui-card:hover {
+    transform: none;
+  }
+}
+

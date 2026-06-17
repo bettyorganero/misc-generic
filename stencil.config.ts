@@ -11,7 +11,7 @@ export const config: Config = {
     //{ type: 'dist', dir: 'dist' },
     {
       type: 'dist',
-      esmLoaderPath: '../dist/loader',
+      esmLoaderPath: 'loader',
     },
     {
       type: 'dist-custom-elements',
