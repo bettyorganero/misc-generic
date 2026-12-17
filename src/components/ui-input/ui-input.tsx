@@ -1,4 +1,4 @@
-import { Component, Event, EventEmitter, Prop, h } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Method, Prop, h } from '@stencil/core';
 
 @Component({
   tag: 'ui-input',
@@ -6,6 +6,8 @@ import { Component, Event, EventEmitter, Prop, h } from '@stencil/core';
   shadow: true,
 })
 export class UiInput {
+  @Element() el!: HTMLElement;
+
   @Prop() inputId: string = '';
   @Prop() name: string = '';
   @Prop() type:
@@ -40,6 +42,25 @@ export class UiInput {
   @Event() fieldBlur: EventEmitter<void>;
   @Event() fieldFocus: EventEmitter<void>;
 
+  private get nativeInput(): HTMLInputElement | null {
+    return this.el.shadowRoot?.querySelector('input') ?? null;
+  }
+
+  /** Opens the native date/time picker when supported. */
+  @Method()
+  async openPicker(): Promise<void> {
+    const input = this.nativeInput;
+    if (!input || this.disabled || this.readonly) {
+      return;
+    }
+    try {
+      input.showPicker?.();
+    } catch {
+      // Some browsers throw without transient activation or without picker support.
+      input.focus();
+    }
+  }
+
   private onInput = (event: Event) => {
     const target = event.target as HTMLInputElement;
     this.value = target.value;
@@ -60,6 +81,8 @@ export class UiInput {
         class={{
           'ui-input': true,
           'ui-input--valid': this.valid && !this.invalid,
+          'ui-input--datetime':
+            this.type === 'date' || this.type === 'datetime-local' || this.type === 'time',
         }}
         id={this.inputId || undefined}
         name={this.name || undefined}

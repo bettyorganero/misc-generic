@@ -22,7 +22,7 @@
 
 .ui-card__image {
   @apply w-full block object-cover;
-  max-height: 220px;
+  max-height: 320px;
 }
 
 .ui-card__content {

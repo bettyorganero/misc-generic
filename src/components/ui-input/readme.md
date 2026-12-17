@@ -36,6 +36,19 @@
 | `valueChange` |             | `CustomEvent<string>` |
 
 
+## Methods
+
+### `openPicker() => Promise<void>`
+
+Opens the native date/time picker when supported.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
 ## Dependencies
 
 ### Used by

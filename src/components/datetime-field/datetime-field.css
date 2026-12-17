@@ -2,34 +2,28 @@
 @reference "tailwindcss";
 @import "../../global/field.css";
 
-
 .field__content {
-    @apply w-fit;
+  @apply w-fit;
 }
 
-input[type="date"]::-webkit-datetime-edit {
-    background-color: red;
-    padding: 5px;
-    color: white;
-   }
-input[type="date"]::-webkit-datetime-edit-fields-wrapper {
-    background-color: blue;
-    padding: 0 20px 0 4px;
-   }
-input[type="date"]::-webkit-datetime-edit-text {
-    background-color: yellow;
-    padding: 0 6px;
-   }
-input[type="date"]::-webkit-calendar-picker-indicator {
-    background-color: aqua;
-    padding-right: 10px;
-   }
-input[type="date"]::-webkit-calendar-picker-indicator:hover {
-    background-color: orange;
-    padding-right: 10px;
-   }
-   //If you need to adjust other year, month, day, hour, minute, or second settings, replace 'day' with 'hour,' 'millisecond,' etc.
-input[type="date"]::-webkit-datetime-edit-day-field {
-    color: blueviolet;
-    background-color: yellowgreen;
-   }
+.field__picker-btn {
+  @apply inline-flex shrink-0 items-center justify-center;
+  @apply text-secondary-600 bg-transparent border-0 p-0 cursor-pointer;
+  @apply transition-colors duration-200;
+}
+
+.field__picker-btn:hover:not(:disabled) {
+  @apply text-secondary-700;
+}
+
+.field__picker-btn:disabled {
+  @apply cursor-not-allowed;
+}
+
+.field--invalid .field__picker-btn {
+  @apply text-error-500;
+}
+
+.field--valid .field__picker-btn {
+  @apply text-success-600;
+}

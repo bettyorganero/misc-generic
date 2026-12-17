@@ -571,6 +571,10 @@ export namespace Components {
          */
         "name": string;
         /**
+          * Opens the native date/time picker when supported.
+         */
+        "openPicker": () => Promise<void>;
+        /**
           * @default ''
          */
         "placeholder": string;
