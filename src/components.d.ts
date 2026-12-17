@@ -54,14 +54,6 @@ export namespace Components {
          */
         "errorMessage": string;
         /**
-          * @default false
-         */
-        "hasPrefix": boolean;
-        /**
-          * @default true
-         */
-        "hasSuffix": boolean;
-        /**
           * @default ''
          */
         "helpText": string;
@@ -90,10 +82,6 @@ export namespace Components {
           * @default ''
          */
         "min": string;
-        /**
-          * @default ''
-         */
-        "placeholder": string;
         /**
           * @default false
          */
@@ -968,14 +956,6 @@ declare namespace LocalJSX {
          */
         "errorMessage"?: string;
         /**
-          * @default false
-         */
-        "hasPrefix"?: boolean;
-        /**
-          * @default true
-         */
-        "hasSuffix"?: boolean;
-        /**
           * @default ''
          */
         "helpText"?: string;
@@ -1005,10 +985,6 @@ declare namespace LocalJSX {
          */
         "min"?: string;
         "onValueChange"?: (event: DatetimeFieldCustomEvent<string>) => void;
-        /**
-          * @default ''
-         */
-        "placeholder"?: string;
         /**
           * @default false
          */
@@ -1608,11 +1584,8 @@ declare namespace LocalJSX {
         "required": boolean;
         "invalid": boolean;
         "valid": boolean;
-        "hasPrefix": boolean;
-        "hasSuffix": boolean;
         "inputType": DatetimeFieldInputType;
         "value": string;
-        "placeholder": string;
         "min": string;
         "max": string;
         "step": string;

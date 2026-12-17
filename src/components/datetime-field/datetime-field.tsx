@@ -18,12 +18,9 @@ export class DatetimeField {
   @Prop() required: boolean = false;
   @Prop() invalid: boolean = false;
   @Prop() valid: boolean = false;
-  @Prop() hasPrefix: boolean = false;
-  @Prop() hasSuffix: boolean = true;
   /** Maps to native `<input type="…">` for date/time picking. */
   @Prop() inputType: DatetimeFieldInputType = 'datetime-local';
   @Prop() value: string = '';
-  @Prop() placeholder: string = '';
   @Prop() min: string = '';
   @Prop() max: string = '';
   @Prop() step: string = '';
@@ -53,13 +50,6 @@ export class DatetimeField {
     this.valueChange.emit(next);
   };
 
-  private get ariaDescription(): string {
-    if (!this.hasSuffix) {
-      return '';
-    }
-    return this.invalid ? this.errorMessage : this.helpText;
-  }
-
   render() {
     const isValid = this.valid && !this.invalid;
     const helpId = this.helpText ? `${this.resolvedId}-help` : '';
@@ -78,18 +68,12 @@ export class DatetimeField {
 
         <div class="field__content">
           <div class="field__control">
-            {this.hasPrefix ? (
-              <span class="field__prefix">
-                <slot name="prefix"></slot>
-              </span>
-            ) : null}
 
             <div class="field__input">
               <ui-input
                 inputId={this.resolvedId}
                 name={this.inputId || this.generatedId}
                 type={this.inputType}
-                placeholder={this.placeholder}
                 value={this.internalValue}
                 min={this.min}
                 max={this.max}
@@ -103,12 +87,6 @@ export class DatetimeField {
                 onValueChange={this.onInputValueChange}
               ></ui-input>
             </div>
-
-            {this.hasSuffix ? (
-              <span class="field__suffix">
-                <slot name="suffix"></slot>
-              </span>
-            ) : null}
           </div>
         </div>
 

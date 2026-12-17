@@ -13,12 +13,9 @@ type DatetimeFieldArgs = {
   valid: boolean;
   inputType: DatetimeFieldInputType;
   value: string;
-  placeholder: string;
   min: string;
   max: string;
   step: string;
-  hasPrefix: boolean;
-  hasSuffix: boolean;
 };
 
 const meta: Meta<DatetimeFieldArgs> = {
@@ -45,12 +42,9 @@ const meta: Meta<DatetimeFieldArgs> = {
       options: ['date', 'datetime-local', 'time'],
     },
     value: { control: 'text' },
-    placeholder: { control: 'text' },
     min: { control: 'text' },
     max: { control: 'text' },
     step: { control: 'text' },
-    hasPrefix: { control: 'boolean' },
-    hasSuffix: { control: 'boolean' },
     helpText: { control: 'text', if: { arg: 'hasSuffix', eq: true } },
     errorMessage: { control: 'text', if: { arg: 'hasSuffix', eq: true } },
   },
@@ -63,12 +57,11 @@ const meta: Meta<DatetimeFieldArgs> = {
     valid: false,
     inputType: 'datetime-local',
     value: '',
-    placeholder: '',
     min: '',
     max: '',
     step: '',
-    hasPrefix: true,
-    hasSuffix: true,
+    // hasPrefix: true,
+    // hasSuffix: true,
     helpText: 'Local timezone is used by the browser.',
     errorMessage: 'Please choose a valid date and time.',
   },
@@ -82,28 +75,12 @@ const meta: Meta<DatetimeFieldArgs> = {
       .valid=${args.valid}
       .inputType=${args.inputType}
       .value=${args.value}
-      .placeholder=${args.placeholder}
       .min=${args.min}
       .max=${args.max}
       .step=${args.step}
-      .hasPrefix=${args.hasPrefix}
-      .hasSuffix=${args.hasSuffix}
       .helpText=${args.hasSuffix ? args.helpText : ''}
       .errorMessage=${args.hasSuffix ? args.errorMessage : ''}
     >
-      ${args.hasPrefix
-        ? html`<i slot="prefix" class="fa-solid fa-calendar-days"></i>`
-        : null}
-      ${args.hasSuffix
-        ? html`<i
-            slot="suffix"
-            class=${args.invalid
-              ? 'fa-solid fa-circle-xmark'
-              : args.valid
-                ? 'fa-solid fa-circle-check'
-                : 'fa-solid fa-circle-info'}
-          ></i>`
-        : null}
     </datetime-field>
   `,
 };
